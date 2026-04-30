@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cary Sourdough Co. - Coming Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF7F0;
+            --warm-brown: #8B6F47;
+            --deep-brown: #4A3F35;
+            --rust: #C97D60;
+            --wheat: #E8D5C4;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--cream);
+            color: var(--deep-brown);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle grain texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.02) 2px, rgba(0,0,0,.02) 4px);
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Decorative wheat stalks */
+        .wheat-decoration {
+            position: fixed;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wheat-left {
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(45deg, var(--warm-brown) 2px, transparent 2px),
+                        linear-gradient(-45deg, var(--warm-brown) 2px, transparent 2px);
+            background-size: 20px 20px;
+            transform: rotate(-15deg);
+        }
+
+        .wheat-right {
+            top: -50px;
+            right: -50px;
+            width: 250px;
+            height: 350px;
+            background: radial-gradient(circle, var(--warm-brown) 1px, transparent 1px);
+            background-size: 15px 15px;
+            transform: rotate(25deg);
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+            animation: fadeIn 1.2s ease-out 0.2s backwards;
+        }
+
+        .logo-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border: 3px solid var(--warm-brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--wheat);
+        }
+
+        .logo-circle::before {
+            content: '🌾';
+            font-size: 48px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            color: var(--deep-brown);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--warm-brown);
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 40px;
+            animation: fadeIn 1.2s ease-out 0.4s backwards;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: var(--rust);
+            margin: 30px auto;
+            animation: expand 0.8s ease-out 0.6s backwards;
+        }
+
+        @keyframes expand {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80px;
+            }
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--deep-brown);
+            margin-bottom: 40px;
+            font-weight: 300;
+            animation: fadeIn 1.2s ease-out 0.6s backwards;
+        }
+
+        .message strong {
+            font-weight: 500;
+            color: var(--warm-brown);
+        }
+
+        .cta-section {
+            margin-top: 50px;
+            animation: fadeIn 1.2s ease-out 0.8s backwards;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: var(--warm-brown);
+            color: var(--cream);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .social-link:hover {
+            background: var(--deep-brown);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .email-signup {
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(232, 213, 196, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(139, 111, 71, 0.2);
+        }
+
+        .email-signup h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--deep-brown);
+        }
+
+        .email-form {
+            display: flex;
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            border: 2px solid var(--wheat);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Work Sans', sans-serif;
+            background: white;
+            color: var(--deep-brown);
+            transition: border-color 0.3s ease;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: var(--warm-brown);
+        }
+
+        .email-submit {
+            padding: 14px 28px;
+            background: var(--rust);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .email-submit:hover {
+            background: var(--warm-brown);
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: var(--warm-brown);
+            opacity: 0.7;
+            animation: fadeIn 1.2s ease-out 1s backwards;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .email-input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wheat-decoration wheat-left"></div>
+    <div class="wheat-decoration wheat-right"></div>
+
+    <div class="container">
+        <div class="logo-area">
+            <div class="logo-circle"></div>
+            <h1>Cary Sourdough Co.</h1>
+            <p class="subtitle">Artisan Bread, Made with Time</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="message">
+            We're in the kitchen, perfecting every loaf.<br>
+            <strong>Opening Soon</strong> in Cary, North Carolina.
+        </div>
+
+        <div class="cta-section">
+            <a href="https://instagram.com/carysourdoughco" class="social-link" target="_blank" rel="noopener">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                Follow Our Journey
+            </a>
+
+            <div class="email-signup">
+                <h3>Get Launch Updates</h3>
+                <form class="email-form" onsubmit="handleSubmit(event)">
+                    <input type="email" class="email-input" placeholder="Enter your email" required>
+                    <button type="submit" class="email-submit">Notify Me</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+            FutureNex LLC d/b/a Cary Sourdough Co.<br>
+            Cary, NC
+        </div>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            
+            // For now, just show a confirmation
+            // Later, integrate with actual email service (Mailchimp, ConvertKit, etc.)
+            alert(`Thanks for signing up! We'll notify you at ${email} when we launch.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
